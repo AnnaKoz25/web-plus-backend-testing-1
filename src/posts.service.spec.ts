@@ -1,4 +1,5 @@
 import { Post, PostsService } from './posts.service';
+import {describe, beforeEach, it, expect} from '@jest/globals'
 
 describe('PostsService', () => {
   let postsService: PostsService;
@@ -13,10 +14,12 @@ describe('PostsService', () => {
   });
 
   it('should add a new post', () => {
-    // реализуйте тест-кейс
+    const created = postsService.create(post);
+    expect(postsService.find(created.id)).toEqual(created)
   });
 
   it('should find a post', () => {
-    // реализуйте тест-кейс
+    const findPost = postsService.find('1');
+    expect(findPost?.text).toEqual('Some pre-existing post') 
   });
 });
